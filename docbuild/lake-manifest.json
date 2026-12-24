@@ -3,7 +3,7 @@
  "packages":
  [{"type": "path",
    "scope": "",
-   "name": "FwzK4WalshCocycleBarrier",
+   "name": "UnitaryOrbitOrder4Bound",
    "manifestFile": "lake-manifest.json",
    "inherited": false,
    "dir": "../",
