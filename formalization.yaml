@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sharpened 545849/500000 Unitary-Orbit Amplification Bound for Order-Four Normal Matrices"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
+    sharpening the quantitative unitary-orbit distance bound under k-fold block amplification
+    for 4 x 4 complex normal matrices (Marcoux and Zhang, Question 5.4;
+    FormalConjectures/Paper/UnitaryOrbitAmplification.lean). Replaces the previous registered
+    constant sqrt(2) ~= 1.41421356 (PALOMAR-2026-12-03-000067) with the strictly smaller rational
+    constant 545849 / 500000 = 1.091698 across all positive multiplicities k > 0 via Hall
+    bipartite eigenvalue matching, unitary block-row defect inequalities, and an explicit
+    rational quartic sum-of-squares certificate on [0, infinity).
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["math.OA", "math.FA"]
+  msc2020: ["15A60", "47A58", "46L05"]
+
+sources:
+  - title: "Sharpened 545849/500000 Unitary-Orbit Amplification Bound for Order-Four Normal Matrices"
+    authors:
+      - "Aleksei Voskresenskii"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Original quantitative spectral-matching and quartic sum-of-squares proof lowering the
+      4 x 4 normal-matrix unitary-orbit amplification factor from sqrt(2) to 545849 / 500000.
+  - title: "On Specht's Theorem in UHF C*-algebras"
+    authors:
+      - "Laurent W. Marcoux"
+      - "Yuanhang Zhang"
+    id: "https://doi.org/10.1016/j.jfa.2020.108778"
+    type: "paper"
+    location: "Journal of Functional Analysis 280 (2021), 108778, Section 5, Question 5.4"
+    relationship: "background"
+    note: "Poses Question 5.4 asking whether k-fold block amplification preserves unitary-orbit distance for normal matrices of order n >= 3."
+    author_endorsement: "not-contacted"
+  - title: "Kaplansky's problem and unitary orbits in matrix amplifications"
+    authors:
+      - "Laurent W. Marcoux"
+      - "Pawel Sarkowicz"
+      - "Yuanhang Zhang"
+    id: "https://arxiv.org/abs/2508.13834"
+    type: "paper"
+    location: "arXiv:2508.13834 [math.OA], 2025"
+    relationship: "background"
+    note: "Establishes amplification invariance for self-adjoint matrices and permutation-matching reductions."
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/UnitaryOrbitAmplification.lean"
+    relationship: "adapts"
+    note: >-
+      Uses the exact upstream definitions orbitDist and amplify and sharpens
+      unitary_orbit_amplification.variants.order_four_bound from Real.sqrt 2 to 545849 / 500000.
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000067"
+    relationship: "extends"
+    note: "Strictly improves the order-four amplification constant from sqrt(2) ~= 1.414214 down to 545849 / 500000 = 1.091698."
+
+status:
+  scope: >-
+    Unconditionally proves all three advertised theorems in Challenge.lean for arbitrary 4 x 4
+    complex normal matrices A, B and all positive amplification multiplicities k > 0, using zero
+    sorry, zero native_decide, and only standard Lean axioms. Question 5.4 itself (whether the
+    optimal constant equals 1) remains open for general 4-point complex spectra.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+      framework: "Cross-Architecture Adversarial Falsification & Quantifier Audit Protocol + Google Antigravity"
+      tool_setup: >-
+        Rational sum-of-squares certificate synthesis at anchor u = 5293 / 10000 coupled with
+        complete Lean 4.37.1 + Mathlib v4.37.1 formalization of spectral diagonalization,
+        2-cluster vs 2-cluster unitary block-row norm balance, and Hall permutation matching,
+        verified via lake comparator (Lean kernel, con-ron, and NanoDa).
+      cost:
+        wall_time: "4 hours"
+        spend_usd: "subscription-based"
+        hardware: "Linux 64 GB verification node + Windows workstation"
+      prompting_notes: >-
+        Synthesized an exact rational quartic sum-of-squares identity eliminating irrational
+        square-root branches in the balanced two-cluster Hall matching obstruction for Fin 4.
+  spend_usd: "subscription-based"
+  notes: >-
+    Research directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704),
+    with complete machine-checked proofs in Lean 4.37.1 + Mathlib v4.37.1.
+
+fidelity:
+  divergences: >-
+    None: orbitDist and amplify match FormalConjectures/Paper/UnitaryOrbitAmplification.lean
+    definitionally, and order_four_bound_545849_500000 uses the identical hypotheses
+    (k : Nat) (hk : 0 < k) (A B : Matrix (Fin 4) (Fin 4) Complex) (hA : IsStarNormal A) (hB : IsStarNormal B).
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Self-assessed by Aleksei Voskresenskii prior to submission: verified exact definitional
+    identity with FormalConjectures/Paper/UnitaryOrbitAmplification.lean, audited all proof
+    modules for absence of sorry, native_decide, or custom axioms, and verified Challenge/Solution
+    replay through lake comparator.
+
+alignment:
+  namespace: "UnitaryOrbitAmplification"
+  statements:
+    - source: "Sharpened order-four normal-matrix unitary-orbit amplification bound (545849 / 500000)"
+      lean: "UnitaryOrbitAmplification.order_four_bound_545849_500000"
+      module: "Solution"
+      status: "proved"
+      note: "Proves orbitDist A B <= (545849 / 500000) * orbitDist (amplify k A) (amplify k B) for all k > 0 and 4 x 4 normal matrices A, B."
+    - source: "Rational constant packaging 1 <= c_rec <= 545849 / 500000 for order-four amplification"
+      lean: "UnitaryOrbitAmplification.order_four_improved_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Exhibits c_rec = 545849 / 500000 in Q satisfying the uniform NeZero k amplification bound."
+    - source: "Strict improvement over the sqrt(2) bound (PALOMAR-2026-12-03-000067)"
+      lean: "UnitaryOrbitAmplification.constant_lt_sqrt_two"
+      module: "Solution"
+      status: "proved"
+      note: "Proves (545849 / 500000 : Real) < Real.sqrt 2."
+
+acknowledgements: >-
+  Laurent W. Marcoux, Pawel Sarkowicz, and Yuanhang Zhang for the underlying operator-algebra
+  problem, the Google DeepMind Formal Conjectures authors, and the Lean 4, Mathlib4,
+  leanprover/comparator, and Palomar Registry maintainers.

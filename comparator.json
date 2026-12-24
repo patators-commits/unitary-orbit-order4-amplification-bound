@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "UnitaryOrbitAmplification.order_four_bound_545849_500000",
+    "UnitaryOrbitAmplification.order_four_improved_bound",
+    "UnitaryOrbitAmplification.constant_lt_sqrt_two"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
