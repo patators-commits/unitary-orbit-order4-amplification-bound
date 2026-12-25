@@ -1,0 +1,36 @@
+{
+  "title": "Sharpened 545849/500000 Unitary-Orbit Amplification Bound for Order-Four Normal Matrices",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) sharpening the quantitative unitary-orbit distance bound under k-fold block amplification for 4 x 4 complex normal matrices (Marcoux and Zhang, Question 5.4; FormalConjectures/Paper/UnitaryOrbitAmplification.lean). Replaces the previous registered constant sqrt(2) ~= 1.41421356 (PALOMAR-2026-12-03-000067) with the strictly smaller rational constant 545849 / 500000 = 1.091698 across all positive multiplicities k &gt; 0 via Hall bipartite eigenvalue matching, unitary block-row defect inequalities, and an explicit rational quartic sum-of-squares certificate on [0, infinity).</p><p>Verified in Lean 4.37.1 + Mathlib v4.37.1 with zero <code>sorry</code> and zero <code>native_decide</code> across three independent Lean 4 kernels (<code>Lean v4.37.1</code>, <code>con-ron</code>, and <code>NanoDa</code>) via <code>lake comparator</code>, connected to the Action Sufficiency formal research program (<a href=\"https://doi.org/10.5281/zenodo.25601139\">doi:10.5281/zenodo.25601139</a>).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "Action Sufficiency Theory",
+    "math.OA",
+    "math.FA",
+    "MSC 15A60",
+    "MSC 47A58",
+    "MSC 46L05"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/unitary-orbit-order4-amplification-bound",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
